@@ -3,6 +3,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"><style>
 :root{--ink:#17162d;--muted:#6d6c82;--blue:#4055dc;--purple:#8b5cf6;--line:#e8e8f2}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink)}a{text-decoration:none;color:inherit}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}.nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:10px}.brand-logo{width:54px;height:54px;object-fit:contain;border-radius:12px;background:#fff;flex:0 0 auto}.mark{background:linear-gradient(135deg,var(--blue),var(--purple));color:white;border-radius:14px;padding:12px 15px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}.links{display:flex;gap:25px;font-size:13px;font-weight:700;color:#555}.btn{display:inline-block;background:linear-gradient(110deg,var(--blue),var(--purple));color:#fff;padding:13px 21px;border-radius:30px;font-size:13px;font-weight:700}.hero{padding:78px 0;background:radial-gradient(circle at 80% 20%,#e9e6ff,transparent 32%),#fff}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.tag{color:#5549ca;background:#f0efff;border-radius:30px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:1px}.hero h1{font:800 clamp(42px,6vw,68px)/1.07 'Playfair Display';margin:22px 0}.hero h1 span{color:var(--blue)}p{color:var(--muted);line-height:1.8}.hero p{max-width:470px}.heroimg{height:420px;border-radius:30px;overflow:hidden;box-shadow:0 25px 60px #302b6630}.heroimg img{width:100%;height:100%;object-fit:cover}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}section{padding:75px 0}.head{text-align:center;max-width:600px;margin:0 auto 38px}.head small{color:var(--blue);font-weight:800;letter-spacing:2px;text-transform:uppercase}.head h2,.about h2{font:700 40px 'Playfair Display';margin:12px 0}.services{background:#fafaff}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{padding:24px 20px;background:white;border:1px solid var(--line);border-radius:20px}.ico{font-size:25px;background:#efefff;width:48px;height:48px;border-radius:15px;display:grid;place-items:center}.card h3{font-size:16px}.card p{font-size:12px}.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:200px 200px;gap:15px}.gallery a{position:relative;overflow:hidden;border-radius:20px}.gallery a:first-child{grid-row:span 2}.gallery img{width:100%;height:100%;object-fit:cover;transition:.4s}.gallery a:hover img{transform:scale(1.05)}.gallery span{position:absolute;bottom:16px;left:16px;color:white;font-weight:700;text-shadow:0 2px 8px #000}.about{background:linear-gradient(135deg,#f7f6ff,#f1f4ff)}.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.art{height:330px;border-radius:28px;background:linear-gradient(135deg,#343b9d,#9a70e8);color:white;padding:28px;display:flex;align-items:end;font:700 38px 'Playfair Display'}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px;font-weight:700}.checks span:before{content:'✓ ';color:var(--blue)}.contactbox{padding:45px;border-radius:28px;background:linear-gradient(115deg,#303b9d,#7d58d7);color:white;display:flex;justify-content:space-between;align-items:center;gap:20px}.contactbox h2{font:700 35px 'Playfair Display';margin:0}.contactbox p{color:#e2e2ff}.contact-details{margin-top:18px;color:#fff;font-size:14px;line-height:1.9}.contact-details a{text-decoration:underline;text-underline-offset:3px}.contactbox .btn{background:white;color:#3e45ae}footer{padding:24px 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.foot{display:flex;justify-content:space-between}.wa{position:fixed;right:20px;bottom:20px;background:#20c66b;color:white;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;font-size:25px;z-index:6;box-shadow:0 8px 24px #20c66b55}
 @media(max-width:800px){.links{display:none}.hero-grid,.aboutgrid{grid-template-columns:1fr}.heroimg{height:340px}.cards{grid-template-columns:1fr 1fr}.contactbox{align-items:flex-start;flex-direction:column}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 150px}.gallery a:first-child{grid-row:span 2}}@media(max-width:500px){.hero{padding:55px 0}.hero h1{font-size:43px}.head h2,.about h2{font-size:33px}.cards{gap:9px}.card{padding:17px 13px}.gallery{gap:8px}.gallery a{border-radius:13px}.art{height:250px}.contactbox{padding:28px 22px}.contactbox h2{font-size:29px}.foot{flex-direction:column;gap:8px;text-align:center}}
+
+<!-- ONLINE BOOKING SECTION -->
+<section id="booking" style="padding:40px 20px;background:#f4f7ff;text-align:center;">
+  <h2>Online Wedding Booking</h2>
+  <p>अपनी शादी की बुकिंग घर बैठे करें।</p>
+
+  <form onsubmit="sendBooking(event)" style="max-width:500px;margin:auto;">
+    <input id="bname" placeholder="आपका नाम" required style="width:100%;padding:12px;margin:8px 0;">
+    <input id="bphone" placeholder="मोबाइल नंबर" type="tel" required style="width:100%;padding:12px;margin:8px 0;">
+    <input id="bdate" type="date" required style="width:100%;padding:12px;margin:8px 0;">
+    <input id="bplace" placeholder="गाँव और पता" required style="width:100%;padding:12px;margin:8px 0;">
+    <select id="bservice" required style="width:100%;padding:12px;margin:8px 0;">
+      <option value="">सर्विस चुनें</option>
+      <option>Wedding Photography</option>
+      <option>Wedding Cinematography</option>
+      <option>Video Editing</option>
+      <option>Drone Shoot</option>
+      <option>Pre-Wedding Shoot</option>
+    </select>
+    <button type="submit" style="padding:14px 25px;background:#2563eb;color:white;border:0;border-radius:8px;">
+      WhatsApp पर बुकिंग भेजें
+    </button>
+  </form>
+</section>
+
+<script>
+function sendBooking(event) {
+  event.preventDefault();
+  const msg = "नई बुकिंग:%0Aनाम: " +
+    encodeURIComponent(document.getElementById('bname').value) +
+    "%0Aमोबाइल: " + encodeURIComponent(document.getElementById('bphone').value) +
+    "%0Aतारीख: " + encodeURIComponent(document.getElementById('bdate').value) +
+    "%0Aपता: " + encodeURIComponent(document.getElementById('bplace').value) +
+    "%0Aसर्विस: " + encodeURIComponent(document.getElementById('bservice').value);
+  window.open("https://wa.me/918298926184?text=" + msg, "_blank");
+}
+</script>
+
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="brand-logo" src="arya-video-lab-logo.webp" alt="ARYA VIDEO MIXING LAB logo"><span>ARYA VIDEO LAB<small>CREATE • CAPTURE • CELEBRATE</small></span></a><nav class="links"><a href="#home">Home</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="btn" href="https://wa.me/918298926184">Let's Talk ↗</a></div></header>
 <main><section class="hero" id="home"><div class="wrap hero-grid"><div><span class="tag">YOUR MOMENTS, OUR MASTERPIECE</span><h1>We turn moments into <span>memories.</span></h1><p>From beautiful wedding films to creative photography and professional video editing — we make every frame worth remembering.</p><div class="actions"><a class="btn" href="#work">Explore Our Work ↗</a><a class="btn secondary" href="https://wa.me/918298926184">Book a Shoot</a></div></div><div class="heroimg"><img src="photo-1.webp" alt="Wedding couple"></div></div></section>

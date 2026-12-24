@@ -215,30 +215,53 @@ footer{padding:24px 0;border-top:1px solid var(--line);font-size:11px;color:var(
 <a class="wa" href="https://wa.me/918298926184" aria-label="WhatsApp">☏</a>
 
 <script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init({
+  publicKey: "mcNTlfECjaYdATSek"
+});
+
 function sendBooking(event) {
   event.preventDefault();
-  const fields = [
-    ["नाम", document.getElementById("bname").value],
-    ["मोबाइल", document.getElementById("bphone").value],
-    ["तारीख", document.getElementById("bdate").value],
-    ["पता", document.getElementById("bplace").value],
-    ["सर्विस", document.getElementById("bservice").value],
-    ["सुझाव / टिप्पणी", document.getElementById("bnotes").value]
-  ];
-  const message = "नई बुकिंग - ARYA VIDEO LAB\n" +
-    fields.map(([label, value]) => label + ": " + value).join("\n");
-  const whatsappURL =
+
+  const params = {
+    name: document.getElementById("bname").value,
+    phone: document.getElementById("bphone").value,
+    date: document.getElementById("bdate").value,
+    place: document.getElementById("bplace").value,
+    service: document.getElementById("bservice").value,
+    notes: document.getElementById("bnotes").value
+  };
+
+  const message =
+    "नई बुकिंग - ARYA VIDEO LAB\n" +
+    "नाम: " + params.name + "\n" +
+    "मोबाइल: " + params.phone + "\n" +
+    "तारीख: " + params.date + "\n" +
+    "पता: " + params.place + "\n" +
+    "सर्विस: " + params.service + "\n" +
+    "सुझाव: " + params.notes;
+
+  window.open(
     "https://wa.me/918298926184?text=" +
-    encodeURIComponent(message);
+    encodeURIComponent(message),
+    "_blank"
+  );
 
-  const gmailURL =
-    "https://mail.google.com/mail/?view=cm&fs=1&to=aryavideobgs@gmail.com&su=" +
-    encodeURIComponent("नई बुकिंग - ARYA VIDEO LAB") +
-    "&body=" + encodeURIComponent(message);
-
-  window.open(whatsappURL, "_blank");
-  window.open(gmailURL, "_blank");
+  emailjs.send(
+    "service_q2g9vx4",
+    "template_zmru93c",
+    params
+  ).then(function() {
+    alert("बुकिंग सफल! Gmail पर ईमेल भेज दिया गया।");
+  }).catch(function(error) {
+    alert("ईमेल नहीं गया। कृपया दोबारा कोशिश करें।");
+    console.log(error);
+  });
 }
+</script>
 
 </script>
 </body>

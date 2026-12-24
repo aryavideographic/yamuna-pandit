@@ -215,10 +215,8 @@ footer{padding:24px 0;border-top:1px solid var(--line);font-size:11px;color:var(
 <a class="wa" href="https://wa.me/918298926184" aria-label="WhatsApp">☏</a>
 
 <script>
-function sendBooking(event)
 function sendBooking(event) {
   event.preventDefault();
-
   const fields = [
     ["नाम", document.getElementById("bname").value],
     ["मोबाइल", document.getElementById("bphone").value],
@@ -227,10 +225,8 @@ function sendBooking(event) {
     ["सर्विस", document.getElementById("bservice").value],
     ["सुझाव / टिप्पणी", document.getElementById("bnotes").value]
   ];
-
   const message = "नई बुकिंग - ARYA VIDEO LAB\n" +
     fields.map(([label, value]) => label + ": " + value).join("\n");
-
   const whatsappURL =
     "https://wa.me/918298926184?text=" +
     encodeURIComponent(message);
